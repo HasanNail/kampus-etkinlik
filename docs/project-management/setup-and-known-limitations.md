@@ -1,72 +1,122 @@
 # Yerel Kurulum ve Bilinen Teknik Sınırlamalar
 
-## 1. Teknoloji ve gereksinimler
+## 1. Teknoloji ve Gereksinimler
 
-Depodaki uygulama dosyaları HTML, CSS, JavaScript, PHP ve MySQL kullanacak şekilde düzenlenmiştir. `src/config.php`, PDO üzerinden MySQL bağlantısı kurar ve aşağıdaki ortam değişkenlerini bekler:
+Depodaki uygulama HTML, CSS, JavaScript, PHP ve MySQL teknolojileri kullanılarak geliştirilmek üzere yapılandırılmıştır.
+
+`src/config.php`, PDO üzerinden MySQL bağlantısı kurmak için aşağıdaki ortam değişkenlerini kullanır:
 
 - `DB_HOST`
 - `DB_NAME`
 - `DB_USER`
 - `DB_PASS`
 
-Yerel ortamda PHP CLI, PHP PDO MySQL sürücüsü ve MySQL sunucusu bulunmalıdır. Kullanılan PHP sürümünün `str_ends_with()` fonksiyonunu desteklediğini doğrulayın (PHP 8 veya üzeri).
+Yerel geliştirme ortamında aşağıdaki bileşenlerin bulunması gerekir:
 
-## 2. Kaynak kodu kontrolü
+- PHP CLI
+- PHP PDO MySQL sürücüsü
+- MySQL sunucusu
+- PHP 8 veya üzeri (özellikle `str_ends_with()` fonksiyonu için)
 
-Depo kök dizininden PHP sözdizimi kontrolü:
+## 2. PHP Kaynak Kodunun Sözdizimi Kontrolü
+
+Depo kök dizininden PHP dosyalarının sözdizimi kontrolü aşağıdaki PowerShell komutuyla yapılabilir:
 
 ```powershell
 Get-ChildItem .\src\*.php | ForEach-Object { php -l $_.FullName }
 ```
 
-Kontrolün başarılı olması için her PHP dosyasındaki `declare(strict_types=1);` bildirimi, PHP açılış etiketinden sonraki ilk ifade olmalıdır. Mevcut depo snapshot'ında PHP dosyalarında bu kurala uymayan boş satır/açıklama yerleşimi bulunduğu için `php -l` kontrolü hata vermektedir. Bu hata giderilmeden PHP uç noktalarının çalıştığı kabul edilmemelidir.
+PHP dosyalarında `declare(strict_types=1);` bildiriminin PHP açılış etiketinden sonraki ilk ifade olması gerekir.
 
-## 3. Veritabanı şeması
+**Mevcut durum:** Ana dalın incelenen sürümünde PHP dosyalarının başındaki boş satırlardan kaynaklanan sözdizimi kontrolü sorunları tespit edilmiştir. Bu sorunları gidermeye yönelik değişiklikler Büşra tarafından PR #4 kapsamında sunulmuştur.
 
-İlk veritabanı şeması `src/veritabani.sql` dosyasındadır. MySQL ortamında dosya, proje veritabanını ve başlangıç tablolarını oluşturmak için kullanılacak şekilde hazırlanmıştır.
+PR #4 henüz ana dala birleştirilmediğinden, düzeltmelerin ana dalda yer aldığı kabul edilmemelidir. Birleştirme sonrasında PHP lint kontrolü yeniden çalıştırılmalı ve sonuçlar doğrulanmalıdır.
 
-Örnek komut (MySQL istemcisi PATH üzerinde ise):
+## 3. Veritabanı Şeması ve PHP Sorguları
+
+Başlangıç veritabanı şeması `src/veritabani.sql` dosyasında bulunmaktadır.
+
+MySQL istemcisi PATH üzerinde ise veritabanını oluşturmak için aşağıdaki komut kullanılabilir:
 
 ```bash
 mysql -u root -p < src/veritabani.sql
 ```
 
-**Önemli uyumsuzluk:** SQL dosyasındaki `users` tablosu `name`, `surname` ve `password` alanlarını tanımlarken `src/kayit.php` ve `src/giris.php` sorguları `full_name` ve `password_hash` alanlarını kullanmaktadır. Kayıt/giriş testinden önce ekip tek bir veri modelini seçip SQL ve PHP sorgularını aynı alan adlarına göre güncellemelidir. Parolanın hash'lenerek saklanması yaklaşımı korunmalıdır.
+**Mevcut durum:** Ana dalın incelenen sürümünde `users` tablosunun sütunları ile PHP kayıt ve giriş sorguları arasında uyumsuzluk tespit edilmiştir.
 
-## 4. Veritabanı bağlantı değişkenleri
+SQL dosyasında `name`, `surname` ve `password` alanları tanımlanırken PHP tarafındaki sorgularda `full_name` ve `password_hash` alanları kullanılmaktadır.
 
-Uygulamayı çalıştıran yerel web sunucusunda `DB_HOST`, `DB_NAME`, `DB_USER` ve `DB_PASS` değişkenlerini tanımlayın. `src/config.php` bu değerleri `getenv()` ile okur. Gerçek veritabanı parolalarını kaynak koduna, README'ye veya GitHub'a yazmayın.
+Bu uyumsuzluğu gidermek ve SQL şemasını PHP koduyla eşleştirmek amacıyla değişiklikler PR #4 kapsamında sunulmuştur.
 
-## 5. Yerel sunucu
+PR #4 henüz ana dala birleştirilmemiştir. Bu nedenle:
 
-PHP dosyalarının çalışması için proje `src` dizinini PHP destekli yerel bir web sunucusu üzerinden sunun. PHP'nin yerleşik geliştirme sunucusu kullanılacaksa proje kökünden şu komutla başlatılabilir:
+- Düzeltmeler ana dalda tamamlanmış kabul edilmemelidir.
+- Kayıt ve giriş işlemlerinin gerçek MySQL veritabanıyla uçtan uca çalıştığı henüz doğrulanmamıştır.
+- Parolaların hash'lenerek saklanması yaklaşımı korunmalıdır.
+
+## 4. Veritabanı Bağlantı Yapılandırması
+
+Uygulamanın çalıştırıldığı yerel ortamda aşağıdaki değişkenler tanımlanmalıdır:
+
+- `DB_HOST`
+- `DB_NAME`
+- `DB_USER`
+- `DB_PASS`
+
+`src/config.php` bu değerleri `getenv()` aracılığıyla okur.
+
+Gerçek veritabanı parolaları ve bağlantı bilgileri kaynak koduna, README dosyasına veya GitHub deposuna eklenmemelidir.
+
+## 5. Yerel Web Sunucusu
+
+PHP dosyalarının çalıştırılabilmesi için proje, PHP destekli bir web sunucusu üzerinden sunulmalıdır.
+
+PHP'nin yerleşik geliştirme sunucusu, proje kök dizininden aşağıdaki komutla başlatılabilir:
 
 ```bash
 php -S localhost:8000 -t src
 ```
 
-Bu komut tek başına uygulamanın hazır/çalışır olduğunu garanti etmez. Önce PHP lint ve SQL/PHP alan uyumluluğu sorunları çözülmeli; ardından kayıt, giriş, oturum ve çıkış akışları manuel olarak test edilmelidir.
+Bu komut tek başına uygulamanın tamamen çalışır olduğunu göstermez.
 
-## 6. Mevcut prototipin bilinen kapsamı
+Öncelikle PHP sözdizimi kontrolü ve SQL/PHP alan adı uyumluluğu doğrulanmalı; ardından kayıt, giriş, oturum yönetimi ve çıkış işlemleri test edilmelidir.
 
-- `src/app.js` etkinlik kartlarını JavaScript içinde tanımlanmış örnek verilerden üretir.
-- Ana sayfadaki kayıt düğmesi mevcut sürümde demo amaçlı bir uyarı gösterir; gerçek bir etkinlik kayıt işlemi gerçekleştirdiği doğrulanmamıştır.
-- Veritabanında etkinlik ve kayıt tabloları tanımlanmıştır; ancak ana sayfa etkinliklerinin bu tablolardan çekildiği mevcut `app.js` içinde görünmemektedir.
-- QR bilet, etkinlik onay süreci, kontenjanlı kayıt, rapor ve PDF belge akışları için tamamlanmış uçtan uca test kanıtı bu depo snapshot'ında bulunmamaktadır.
+## 6. Mevcut Prototipin Bilinen Kapsamı
 
-## 7. Test kontrol listesi
+Mevcut depo incelemesine göre uygulamanın bazı işlevleri prototip veya demo düzeyindedir:
 
-Aşağıdaki testler, ilgili kod düzeltmeleri yapıldıktan sonra gerçek ortamda yürütülmeli ve sonuçları kaydedilmelidir:
+- `src/app.js`, etkinlik kartlarını JavaScript içerisinde tanımlanmış örnek verilerden üretmektedir.
+- Ana sayfadaki kayıt düğmesi mevcut sürümde demo amaçlı bir uyarı göstermektedir. Gerçek etkinlik kayıt işlemi gerçekleştirdiği doğrulanmamıştır.
+- Veritabanında etkinlik ve kayıt tabloları tanımlanmış olsa da ana sayfadaki etkinliklerin bu tablolardan çekildiği mevcut `app.js` içerisinde doğrulanmamıştır.
+- QR bilet ve yoklama, etkinlik onay süreci, kontenjanlı kayıt, raporlama ve PDF belge akışlarının tamamı için uçtan uca test kanıtı bulunmamaktadır.
+
+Bu özelliklerin geliştirme veya test durumları doğrulanmadan tamamlanmış olarak değerlendirilmemelidir.
+
+## 7. Test Kontrol Listesi
+
+Aşağıdaki kontroller ilgili kod değişiklikleri ana dala alındıktan sonra gerçek yerel ortamda yürütülmeli ve sonuçları kaydedilmelidir.
 
 - [ ] Tüm PHP dosyaları `php -l` kontrolünden geçiyor.
 - [ ] Veritabanı şeması ile PHP sorgularının kullandığı alan adları eşleşiyor.
 - [ ] Veritabanı bağlantısı geçerli yapılandırma ile kuruluyor.
 - [ ] Geçerli kullanıcı kaydı oluşturulabiliyor.
 - [ ] Aynı e-posta ile ikinci kayıt engelleniyor.
+- [ ] Parolalar güvenli biçimde hash'lenerek saklanıyor.
 - [ ] Geçersiz parola ile giriş reddediliyor.
 - [ ] Oturum açma, panel erişimi ve çıkış akışı beklenen şekilde çalışıyor.
 - [ ] Yetkisiz kullanıcıların korumalı sayfalara erişimi engelleniyor.
-- [ ] Etkinlik listesi veritabanından geliyorsa bu akış test ediliyor.
-- [ ] Hatalı kontenjan, mükerrer kayıt ve iptal senaryoları test ediliyor.
+- [ ] Etkinlik listesi veritabanından getiriliyorsa bu akış doğrulanıyor.
+- [ ] Kontenjan dolduğunda yeni kayıt engelleniyor.
+- [ ] Mükerrer kayıt ve kayıt iptali senaryoları test ediliyor.
+- [ ] QR yoklama işlemleri test ediliyor.
+- [ ] PDF belge oluşturma akışı doğrulanıyor.
 
-Test kutuları, test gerçekleştirilmeden işaretlenmemelidir.
+Testler gerçekleştirilmeden ilgili kutular işaretlenmemelidir.
+
+## 8. Belge Güncelleme İlkesi
+
+Bu belgede yer alan teknik sınırlamalar ve test durumları, GitHub deposunun güncel ana dalı ve doğrulanmış uygulama davranışı esas alınarak güncellenmelidir.
+
+Açık Pull Request'lerde sunulan düzeltmeler, ana dala birleştirilip doğrulanana kadar tamamlanmış kabul edilmemelidir.
+
+Test sonuçları yalnızca gerçekten yürütülen kontrollerin sonuçlarına göre raporlanmalıdır.
