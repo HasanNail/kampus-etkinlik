@@ -2,18 +2,19 @@
 
 | No | Ne test ediliyor | Kayıt | Seviye |
 |---|---|---|---|
-| TS-01 | Kontenjan dolunca kayıt olunamaması | US-11, BUG-01 | Birim |
+| TS-01 | Kontenjan dolunca kayıt olunamaması | US-11, BUG-01 | Birim ve entegrasyon |
 | TS-02 | Kayıt formunun veritabanına yazılması | US-01, BUG-07 | Entegrasyon |
 | TS-03 | Aynı QR'ın ikinci kez okutulması | US-17, BUG-03 | Kabul |
 
 ## TS-01: Kontenjan
 
-Tek bir kuralı denediğimiz için birim testi seçtik.
+Buton kuralı için birim testi, sunucunun cevabı için entegrasyon testi seçtik.
 
 1. Kontenjanı 1 olan etkinliğe kayıt ol.
 2. Aynı karta tekrar bak.
+3. Butonu kullanmadan sunucuya bir kayıt isteği daha gönder.
 
-Beklenen: Kontenjan 0 olur, buton "Kontenjan Dolu" yazar ve basılmaz.
+Beklenen: Kontenjan 0 olur, buton "Kontenjan Dolu" yazar ve basılmaz. Sunucu üçüncü adımdaki isteği reddeder.
 
 ## TS-02: Üye kaydı
 
@@ -36,4 +37,4 @@ Beklenen: İlkinde yoklama alınır. İkincisinde "Bu QR daha önce okutuldu" uy
 
 ## Durum
 
-Testler henüz çalıştırılmadı. QR ekranı kodlanmadı, TS-03 için ekran tasarımı var.
+Testler henüz çalıştırılmadı. Etkinlik kaydının sunucu tarafı ve QR ekranı kodlanmadı, TS-03 için ekran tasarımı var.
