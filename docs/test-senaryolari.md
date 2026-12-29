@@ -1,36 +1,39 @@
-# Test Senaryoları
+# Test senaryoları
 
-**Proje:** Kampüs Etkinlik Yönetim Sistemi | **Hazırlayan:** Büşra | **Tarih:** 29.12.2026
+| No | Ne test ediliyor | Kayıt | Seviye |
+|---|---|---|---|
+| TS-01 | Kontenjan dolunca kayıt olunamaması | US-11, BUG-01 | Birim |
+| TS-02 | Kayıt formunun veritabanına yazılması | US-01, BUG-07 | Entegrasyon |
+| TS-03 | Aynı QR'ın ikinci kez okutulması | US-17, BUG-03 | Kabul |
 
-| No | Senaryo | İlgili kayıt | Test seviyesi | Neden bu seviye? |
-|---|---|---|---|---|
-| TS-01 | Kontenjan dolunca kayıt engellenir | US-11, BUG-01 | Birim | Tek bir kural kontrol ediliyor: kontenjan 0 ise buton kapanır |
-| TS-02 | Kayıt formundaki bilgiler veritabanına yazılır | US-01, BUG-07 | Entegrasyon | Form, PHP kodu ve veritabanı birlikte çalışmalı |
-| TS-03 | Aynı QR ikinci kez okutulunca uyarı çıkar | US-17, BUG-03 | Kabul | Organizatörün göreceği sonuç kabul kriterine göre değerlendirilir |
+## TS-01: Kontenjan
 
-## TS-01 Kontenjan kontrolü
+Tek bir kuralı denediğimiz için birim testi seçtik.
 
-1. Kontenjanı 1 olan etkinliğe kayıt olunur.
-2. Etkinlik kartına tekrar bakılır.
+1. Kontenjanı 1 olan etkinliğe kayıt ol.
+2. Aynı karta tekrar bak.
 
-**Beklenen sonuç:** Kontenjan 0 görünür, buton "Kontenjan Dolu" olur ve basılamaz.
+Beklenen: Kontenjan 0 olur, buton "Kontenjan Dolu" yazar ve basılmaz.
 
-## TS-02 Üye kaydı
+## TS-02: Üye kaydı
 
-1. Kayıt formu geçerli bilgilerle doldurulup gönderilir.
-2. users tablosuna bakılır.
+Form, PHP ve veritabanı birlikte çalıştığı için entegrasyon testi seçtik.
 
-**Beklenen sonuç:** full_name ve email alanları dolar, şifre password_hash alanında karıştırılmış hâlde saklanır. Aynı e-postayla ikinci kayıt engellenir.
+1. Kayıt formunu doldurup gönder.
+2. users tablosuna bak.
+3. Aynı e-postayla bir daha kayıt olmayı dene.
 
-## TS-03 QR ile yoklama
+Beklenen: İlk kayıt tabloya yazılır, şifre açık hâlde görünmez. İkinci kayıt kabul edilmez.
 
-1. Geçerli bir QR okutulur.
-2. Aynı QR ikinci kez okutulur.
+## TS-03: QR ile yoklama
 
-**Beklenen sonuç:** İlkinde "Yoklama alındı", ikincisinde "Bu QR daha önce okutuldu" mesajı çıkar. Tek yoklama kaydı oluşur.
+Organizatörün ekranda göreceği sonuca baktığımız için kabul testi seçtik.
+
+1. Bir QR okut.
+2. Aynı QR'ı bir daha okut.
+
+Beklenen: İlkinde yoklama alınır. İkincisinde "Bu QR daha önce okutuldu" uyarısı çıkar.
 
 ## Durum
 
-TS-01 ve TS-02 için test planı hazırdır. TS-03 ekran tasarımı üzerinden değerlendirilmiştir, QR ekranı kodlanmamıştır.
-
-> Bu belge yapay zekâ desteğiyle hazırlanmıştır.
+Testler henüz çalıştırılmadı. QR ekranı kodlanmadı, TS-03 için ekran tasarımı var.
