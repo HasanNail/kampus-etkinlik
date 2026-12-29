@@ -1,4 +1,3 @@
-
 # Sprint 1 – Sprint Review Raporu
 
 **Proje:** Kampüs Etkinlik Yönetim Sistemi  
@@ -16,32 +15,32 @@ Planlanan toplam iş yükü 18 Story Point olarak belirlenmiştir.
 
 ## 2. Sprint Hedefinin Değerlendirilmesi
 
-**Örnek değerlendirme: Kısmen tamamlandı.**
-
-Sprint kapsamında kullanıcı girişi ve kullanıcı rolleriyle ilgili çalışmaların ilerletildiği, etkinlik oluşturma sürecinde ise ek kontrol ve değerlendirme ihtiyacı bulunduğu varsayılmıştır.
+Sprint hedefine sprint tarihleri içinde ulaşıldığı Jira kayıtlarıyla doğrulanamıyor. İşler sonradan kapatıldı.
 
 ## 3. Tamamlanan User Story'ler
 
-| Story | Açıklama | SP |
-|---|---|---:|
-| US-01 | Kullanıcı girişi | 5 |
-| US-02 | Kullanıcı rolleri | 3 |
-| US-24 | Kullanıcı yetkilendirme | 2 |
-| **Toplam** | | **10 SP** |
+| Story | Jira | Açıklama | SP | Tamamlanma |
+|---|---|---|---:|---|
+| US-01 | KET-6 | Öğrenci kayıt ve giriş | 5 | 18.12.2026 |
+| US-02 | KET-7 | Kullanıcılara rol atama | 3 | 16.12.2026 |
+| US-24 | KET-9 | KVKK aydınlatma metni onayı | 2 | Jira'da tamamlandı |
+| US-04 | KET-10 | Etkinlik oluşturma | 8 | 15.12.2026 |
+| **Toplam** | | | **18 SP** | |
+
+Tarihler Jira'daki tamamlanma tarihleridir. Tarihi görülen işler 24.11.2026'da biten sprintten sonra kapatıldı. Bu yüzden sprint içinde tamamlandığı doğrulanabilen puan yoktur. Hikâyeler Jira'da şu anda Sprint 5 altında görünmektedir.
+
+"Tamamlandı" ifadesi, hikâyenin Jira'da kapatıldığını gösterir. İlgili özelliğin çalışan yazılım olarak teslim edildiği anlamına gelmez.
 
 ## 4. Tamamlanamayan User Story
 
-| Story | Açıklama | SP | Neden |
-|---|---|---:|---|
-| US-04 | Etkinlik oluşturma | 8 | Kabul kriterlerinin tamamlanması ve kontrollerin sürdürülmesi ihtiyacı |
-
-Tamamlanamayan Story'nin sonraki Sprint için Product Backlog'da yeniden değerlendirilmesi planlanmıştır.
+Planlanan işler sprint süresi içinde Jira'da kapatılmadı, sonradan tamamlandı olarak işlendi. Temel neden, Jira kayıtlarının sprint sırasında güncellenmemesidir.
 
 ## 5. Gerçekleşen Velocity
 
-- Planlanan Velocity: 18 SP
-- Örnek gerçekleşen Velocity: 10 SP
-- Tamamlanma oranı: %55,6
+- Planlanan: 18 SP
+- Sprint tarihleri içinde tamamlandığı doğrulanan: 0 SP
+- Sonradan Jira'da kapatılan: 18 SP
+- Hata kayıtları: BUG-02 (US-04, geçmiş tarihli etkinlik) bu sprintin konusuyla ilgilidir. 22.12.2026'da kapatıldı.
 
 ## 6. Demo Notları
 
@@ -54,32 +53,21 @@ Sprint Review kapsamında aşağıdaki süreçlerin gösterilmesi planlanmışt�
 
 ## 7. Paydaş Geri Bildirimleri
 
-Örnek geri bildirim ve değerlendirme maddeleri:
-
-- Kullanıcı rollerinin açık şekilde tanımlanması olumlu değerlendirilmiştir.
-- Etkinlik oluşturma sürecinde zorunlu alanların netleştirilmesi önerilmiştir.
-- Kullanıcı giriş sürecinde güvenlik ve doğrulama gereksinimlerinin dikkate alınması istenmiştir.
-
-Bu geri bildirimlerin sonraki Sprint backlog değerlendirmesinde dikkate alınması planlanmıştır.
+Bu sprint için depoda yazılı bir paydaş geri bildirimi kaydı yoktur. Sonraki projelerde geri bildirimlerin toplantı günü yazılması kararlaştırılmalıdır.
 
 ## 8. Kalite ve Hata Değerlendirmesi
 
-Sprint sonunda Jira üzerindeki hata kayıtlarının ve açık görevlerin kontrol edilmesi gerekmektedir.
-
-- Kapatılan Bug sayısı: Jira verisine göre güncellenecek.
-- Açık kritik Bug sayısı: Jira verisine göre güncellenecek.
-- PR başına ortalama inceleme yorumu: GitHub verisine göre güncellenecek.
+BUG-02 (US-04, geçmiş tarihli etkinlik) bu sprintin konusuyla ilgilidir. 22.12.2026'da kapatıldı.
 
 ## 9. Genel Sonuç
 
-Sprint 1 kapsamında kullanıcı girişi, roller ve etkinlik oluşturma süreçleri ele alınmıştır.
-
-Örnek senaryoda 18 SP olarak planlanan iş yükünün 10 SP'lik kısmı tamamlanmış, kalan 8 SP'lik işin sonraki Sprint'e aktarılması öngörülmüştür.
-
-Sprint 2 planlamasında ekip kapasitesinin ve önceki Sprint performansının dikkate alınması kararlaştırılmıştır.
+Sprint 1'de kullanıcı girişi, roller ve etkinlik oluşturma ele alındı. Planlanan 18 puanın işleri sprintten sonra Jira'da kapatıldı. Çıkarılan ders: Jira kayıtları her gün güncellenmelidir.
 
 ## 10. Ekler
 
 - Jira Sprint Board ekran görüntüsü
 - Jira Burndown Chart ekran görüntüsü
 - Jira Sprint Report ekran görüntüsü
+
+> Bu belge 29.12.2026'da Jira kayıtlarına göre güncellendi. Güncellemede yapay zekâ desteği kullanıldı.
+
