@@ -1,4 +1,3 @@
-
 # Sprint 4 - Sprint Review
 
 ## 1. Sprint Bilgileri
@@ -17,30 +16,25 @@ Sprint 4'ün hedefi; etkinlik filtreleme, kayıtlı etkinliklerin görüntülenm
 
 Ayrıca final raporu ve proje sunumunun hazırlanması hedeflenmiştir.
 
-**Sprint hedefinin gerçekleşme durumu:** Jira Sprint Report ve ekip değerlendirmesiyle belirlenecektir.
+**Sprint hedefinin gerçekleşme durumu:** Hedefe sprint tarihleri içinde ulaşıldığı Jira kayıtlarıyla doğrulanamıyor. İşler sonradan kapatıldı.
 
 ## 3. Story Değerlendirmesi
 
-| Story | Açıklama | Planlanan SP | Durum |
-|---|---|---:|---|
-| US-10 | Etkinlik filtreleme | 3 | Jira'dan kontrol edilecek |
-| US-14 | Kayıtlı etkinlikleri görüntüleme | 2 | Jira'dan kontrol edilecek |
-| US-21 | Kayıt ve katılım raporu | 5 | Jira'dan kontrol edilecek |
-| US-22 | PDF katılım belgesi | 5 | Jira'dan kontrol edilecek |
-| **Toplam** | | **15 SP** | |
+| Story | Jira | Açıklama | SP | Tamamlanma |
+|---|---|---|---:|---|
+| US-10 | KET-20 | Etkinlikleri filtreleme | 3 | 16.12.2026 |
+| US-14 | KET-21 | Kayıtlı etkinlikleri görüntüleme | 2 | 18.12.2026 |
+| US-21 | KET-22 | Kayıt ve katılım raporu | 5 | 18.12.2026 |
+| US-22 | KET-23 | PDF katılım belgesi | 5 | 16.12.2026 |
+| **Toplam** | | | **15 SP** | |
 
-Gerçekleşen velocity, yalnızca Definition of Done koşullarını karşılayan tamamlanmış Story Point toplamına göre hesaplanacaktır.
+Tarihler Jira'daki tamamlanma tarihleridir. İşlerin tamamı 15.12.2026 tarihinde biten sprintten sonra kapatıldı. Bu yüzden sprint içinde tamamlandığı doğrulanabilen puan yoktur. Hikâyeler Jira'da şu anda Sprint 5 altında görünmektedir.
+
+"Tamamlandı" ifadesi, hikâyenin Jira'da kapatıldığını gösterir. İlgili özelliğin çalışan yazılım olarak teslim edildiği anlamına gelmez.
 
 ## 4. Tamamlanmayan İşler
 
-Tamamlanmayan story'ler Jira üzerinden belirlenecek ve gerekçeleriyle raporlanacaktır.
-
-Olası nedenler:
-- Kabul kriterlerinin karşılanmaması.
-- Excel veya PDF çıktılarında hata bulunması.
-- Katılım verilerinin eksik olması.
-- PR incelemesinin tamamlanmaması.
-- Final teslim hazırlıklarının devam etmesi.
+Planlanan işler sprint süresi içinde Jira'da kapatılmadı, sonradan tamamlandı olarak işlendi. Temel neden, Jira kayıtlarının sprint sırasında güncellenmemesidir.
 
 ## 5. Demo ve Gösterim Notları
 
@@ -66,17 +60,14 @@ Sprint Review sırasında aşağıdaki çıktılar değerlendirilecektir:
 | PDF katılım belgesi | Yalnızca yoklaması alınmış katılımcıya sunulmalıdır |
 | Doğrulama kodu | PDF üzerinde bulunmalıdır |
 
-Testlerin gerçek sonuçları QA kayıtları üzerinden eklenecektir.
+Bu maddeler planlanan test senaryolarıdır. Depoda çalıştırılmış test sonucu kaydı yoktur.
 
 ## 7. Sprint Metrikleri
 
-- Planlanan Story Point: 15 SP
-- Tamamlanan Story Point: Jira Sprint Report üzerinden girilecek.
-- Gerçekleşen Velocity: Tamamlanan SP toplamı.
-- Açılan Bug sayısı: Jira üzerinden kontrol edilecek.
-- Kapatılan Bug sayısı: Jira üzerinden kontrol edilecek.
-- Açık kritik Bug sayısı: Jira üzerinden kontrol edilecek.
-- PR sayısı: GitHub üzerinden kontrol edilecek.
+- Planlanan: 15 SP
+- Sprint tarihleri içinde tamamlandığı doğrulanan: 0 SP
+- Sonradan Jira'da kapatılan: 15 SP
+- Hata kayıtları: Teslim öncesi kontrolde BUG-07 (KET-37, PHP ve veritabanı uyumsuzluğu) bulundu. Düzeltme PR #4 ile gönderildi.
 
 ## 8. Final Rapor ve Sunum Değerlendirmesi
 
@@ -92,9 +83,7 @@ Tüm ekip üyelerinin sunumda aktif görev alması planlanmıştır.
 
 ## 9. Paydaş Geri Bildirimleri
 
-Product Owner ve ekip değerlendirmesinde raporlama, belge doğrulama, filtreleme ve sistemin genel kullanım akışı ele alınacaktır.
-
-Gerçek toplantıda alınan geri bildirimler ve backlog üzerindeki etkileri buraya eklenecektir.
+Bu sprint için depoda yazılı bir paydaş geri bildirimi kaydı yoktur. Sonraki projelerde geri bildirimlerin toplantı günü yazılması kararlaştırılmalıdır.
 
 ## 10. Ekler
 
@@ -113,3 +102,6 @@ Sprint 4 ile birlikte Kampüs Etkinlik Yönetim Sistemi'nin planlanan dört Spri
 Projenin son Sprint'inde filtreleme, kayıtlı etkinlikler, raporlama ve katılım belgesi süreçleri değerlendirilmiş; final raporu ve sunum teslimleri hazırlanmıştır.
 
 Projenin genel başarısı; dört Sprint boyunca tamamlanan Story Point değerleri, Jira kayıtları, GitHub çalışmaları, kalite güvence sonuçları ve dönem sonu teslimleri üzerinden değerlendirilecektir.
+
+> Bu belge 29.12.2026'da Jira kayıtlarına göre güncellendi. Güncellemede yapay zekâ desteği kullanıldı.
+

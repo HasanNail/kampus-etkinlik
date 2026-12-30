@@ -1,4 +1,3 @@
-
 # Sprint 3 - Sprint Review
 
 ## 1. Sprint Bilgileri
@@ -17,29 +16,24 @@ Sprint 3'ün hedefi; etkinlik düzenleme ve iptal işlemlerinin yönetilmesi, ö
 
 Ayrıca PO/SM rol rotasyonu ve konfigürasyon yönetimi süreçleri yürütülmüştür.
 
-**Sprint hedefinin gerçekleşme durumu:** Jira Sprint Report ve ekip değerlendirmesiyle belirlenecektir.
+**Sprint hedefinin gerçekleşme durumu:** Hedefe sprint tarihleri içinde ulaşıldığı Jira kayıtlarıyla doğrulanamıyor. İşler sonradan kapatıldı.
 
 ## 3. Story Değerlendirmesi
 
-| Story | Açıklama | Planlanan SP | Durum |
-|---|---|---:|---|
-| US-05 | Etkinlik düzenleme ve iptal | 5 | Jira'dan kontrol edilecek |
-| US-16 | Kişiye özel QR bilet | 5 | Jira'dan kontrol edilecek |
-| US-17 | QR ile yoklama | 8 | Jira'dan kontrol edilecek |
-| **Toplam** | | **18 SP** | |
+| Story | Jira | Açıklama | SP | Tamamlanma |
+|---|---|---|---:|---|
+| US-05 | KET-17 | Etkinlik düzenleme ve iptal | 5 | 18.12.2026 |
+| US-16 | KET-18 | Kişiye özel QR bilet | 5 | 16.12.2026 |
+| US-17 | KET-19 | QR ile yoklama | 8 | 18.12.2026 |
+| **Toplam** | | | **18 SP** | |
 
-Gerçekleşen velocity yalnızca Definition of Done koşullarını karşılayan Story'lerin toplam SP değeri üzerinden hesaplanacaktır.
+Tarihler Jira'daki tamamlanma tarihleridir. İşlerin tamamı 08.12.2026 tarihinde biten sprintten sonra kapatıldı. Bu yüzden sprint içinde tamamlandığı doğrulanabilen puan yoktur. Hikâyeler Jira'da şu anda Sprint 5 altında görünmektedir.
+
+"Tamamlandı" ifadesi, hikâyenin Jira'da kapatıldığını gösterir. İlgili özelliğin çalışan yazılım olarak teslim edildiği anlamına gelmez.
 
 ## 4. Tamamlanmayan İşler
 
-Tamamlanmayan story'ler Jira üzerinden belirlenecek ve nedenleriyle birlikte Product Backlog'a aktarılacaktır.
-
-Olası nedenler:
-- Kabul kriterlerinin karşılanmaması.
-- QR doğrulama testlerinin başarısız olması.
-- Çift okutma kontrolünde hata bulunması.
-- PR incelemesinin tamamlanmaması.
-- Etkinlik iptal bildirimlerinin doğrulanamaması.
+Planlanan işler sprint süresi içinde Jira'da kapatılmadı, sonradan tamamlandı olarak işlendi. Temel neden, Jira kayıtlarının sprint sırasında güncellenmemesidir.
 
 ## 5. Demo ve Gösterim Notları
 
@@ -64,7 +58,7 @@ Sprint Review sırasında aşağıdaki süreçler değerlendirilecektir:
 | Aynı QR'ın tekrar okutulması | İkinci yoklamanın engellenmesi ve uyarı gösterilmesi |
 | Yoklama saati | Katılım zamanının kaydedilmesi |
 
-Testlerin gerçek sonuçları QA kayıtları üzerinden eklenecektir.
+Bu maddeler planlanan test senaryolarıdır. Depoda çalıştırılmış test sonucu kaydı yoktur.
 
 ## 7. Bug Takibi
 
@@ -86,19 +80,14 @@ Konfigürasyon yönetimi kapsamında GitHub branch yapısı, PR incelemeleri ve 
 
 ## 9. Sprint Metrikleri
 
-- Planlanan Story Point: 18 SP
-- Tamamlanan Story Point: Jira Sprint Report üzerinden girilecek.
-- Gerçekleşen Velocity: Tamamlanan SP toplamı.
-- Açılan Bug sayısı: Jira üzerinden kontrol edilecek.
-- Kapatılan Bug sayısı: Jira üzerinden kontrol edilecek.
-- Açık kritik Bug sayısı: Jira üzerinden kontrol edilecek.
-- PR sayısı: GitHub üzerinden kontrol edilecek.
+- Planlanan: 18 SP
+- Sprint tarihleri içinde tamamlandığı doğrulanan: 0 SP
+- Sonradan Jira'da kapatılan: 18 SP
+- Hata kayıtları: BUG-03 (US-17, çift yoklama) 29.12.2026'da kapatıldı. Çözüm ekran tasarımı olarak PR #6 ile gönderildi.
 
 ## 10. Paydaş Geri Bildirimleri
 
-Product Owner ve ekip değerlendirmesinde QR doğrulama, tekrar okutma güvenliği, etkinlik iptali ve katılımcı bildirimleri ele alınacaktır.
-
-Gerçek toplantıda alınan geri bildirimler ve backlog üzerindeki etkileri buraya eklenecektir.
+Bu sprint için depoda yazılı bir paydaş geri bildirimi kaydı yoktur. Sonraki projelerde geri bildirimlerin toplantı günü yazılması kararlaştırılmalıdır.
 
 ## 11. Ekler
 
@@ -114,3 +103,4 @@ Sprint 3, sistemin katılım doğrulama süreçlerine odaklanmıştır. Kişiye 
 
 Sprint başarısı, tamamlanan Story Point değerleri, kabul kriterleri ve test sonuçları doğrultusunda belirlenecektir.
 
+> Bu belge 29.12.2026'da Jira kayıtlarına göre güncellendi. Güncellemede yapay zekâ desteği kullanıldı.
